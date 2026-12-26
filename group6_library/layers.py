@@ -60,7 +60,17 @@ class _DenseLayer:
         #multiplying this ensures variance stays at 1, and we do not face vanishing or exploding gradients
         self.biases = np.zeros((1, output_size))
         self.activation = activation
-    
+        self.dweights = None
+        self.dbiases = None
+    def forward(self, input):
+        self.input = input
+        self.output = np.dot(self.weights, self.input) + self.biases
+        return self.output
+    def backward(self, dvalues):
+        self.dweights = np.dot(self.inputs.T, dvalues)
+        self.dbiases = np.sum(dvalues, axis = 0, keepdims = True)
+        self.dinputs = np.dot(dvalues, self.weights.T)
+        return self.dinputs
     def layer(self):
         return self.weights, self.biases
 #_validate_architecture and _DenseLayers are internal components not meant to be imported
