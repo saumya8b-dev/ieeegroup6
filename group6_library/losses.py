@@ -1,4 +1,4 @@
-'''Loss functions- MSE, RMSE and MAE'''
+'''Loss functions- MSE, RMSE, MAE and Categorical Cross Entropy'''
 import numpy as np
 class Loss:
     '''base class for all subclasses'''
@@ -52,4 +52,19 @@ class MAE(Loss):
         '''backward propagation- gives gradient with same shape as of prediction
             forward() should be called first'''
         gradient=np.sign(np.subtract(self.prediction,self.true_values))/len(self.prediction.reshape(-1,))
+        return gradient
+
+class CategoricalCrossEntropy(Loss):
+    def forward(self,prediction, true_values):
+        '''forward propagation - gives error in one value'''
+        self.check_inputs(prediction,true_values)
+        if self.prediction.ndim!=2:
+            raise ValueError("inputs must be 2D")
+        self.clipped=np.clip(self.prediction,1e-7,1-1e-7)
+        self.error=-np.sum(self.true_values*np.log(self.clipped))/len(self.prediction)
+        return self.error
+    def backward(self):
+        '''backward propagation- gives gradient with same shape as of prediction
+            forward() should be called first'''
+        gradient= -(self.true_values/self.clipped)/len(self.prediction)
         return gradient
