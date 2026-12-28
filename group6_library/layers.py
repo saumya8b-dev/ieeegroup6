@@ -62,9 +62,9 @@ class _DenseLayer:
         self.activation = activation
         self.dweights = None
         self.dbiases = None
-    def forward(self, input):
-        self.input = input
-        self.output = np.dot(self.weights, self.input) + self.biases
+    def forward(self, inputs):
+        self.inputs = np.asarray(inputs, dtype = float)
+        self.output = np.dot(self.inputs, self.weights) + self.biases
         return self.output
     def backward(self, dvalues):
         self.dweights = np.dot(self.inputs.T, dvalues)

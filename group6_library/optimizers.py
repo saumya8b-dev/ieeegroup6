@@ -33,8 +33,8 @@ class sgd_momentum:
         if not hasattr(layer, 'v_weights'):
             layer.v_weights = np.zeros_like(layer.weights)
             layer.v_biases = np.zeros_like(layer.biases)
-        layer.v_weights = self.momentum * self.v_weights + layer.dweights
-        layer.v_biases = self.momentum * self.v_biases + layer.dbiases
+        layer.v_weights = self.momentum * layer.v_weights + layer.dweights
+        layer.v_biases = self.momentum * layer.v_biases + layer.dbiases
 
         layer.weights -= self.learning_rate * layer.v_weights
         layer.biases -= self.learning_rate * layer.v_biases
